@@ -14,41 +14,8 @@ public class SearchPage extends AbstractPage {
         super(driver);
     }
 
-//    public boolean addProductToCompare(String expectedName, String expectedMemory) {
-//        // Sonuç satırları gelmeden devam etme
-//        if (!isElementExist(SearchPageLocators.resultRows)) {
-//            return false;
-//        }
-//
-//        List<WebElement> rows = driver.findElements(SearchPageLocators.resultRows);
-//
-//        String expectedNameLower = expectedName.trim().toLowerCase(Locale.ROOT);
-//        String expectedMemoryLower = expectedMemory.trim().toLowerCase(Locale.ROOT);
-//
-//        for (WebElement row : rows) {
-//            // Reklam satırını atla
-//            boolean sponsored = !row.findElements(SearchPageLocators.sponsored).isEmpty();
-//            if (sponsored) {
-//                continue;
-//            }
-//
-//            String name = row.findElement(SearchPageLocators.productName)
-//                    .getText().trim().toLowerCase(Locale.ROOT);
-//
-//            String memory = row.findElement(SearchPageLocators.productMemory)
-//                    .getText().trim().toLowerCase(Locale.ROOT);
-//
-//            if (name.contains(expectedNameLower) && memory.contains(expectedMemoryLower)) {
-//                row.findElement(SearchPageLocators.addCompareButton).click();
-//                return true;
-//            }
-//        }
-//
-//        return false;
-//    }
-
     public boolean addProductToCompare(String expectedName, String expectedMemory) {
-        if (!isElementExist(SearchPageLocators.resultRows, 10)) {
+        if (!isElementExist(SearchPageLocators.resultRows)) {
             return false;
         }
 
@@ -90,6 +57,18 @@ public class SearchPage extends AbstractPage {
 
     public boolean searchAgain(String productName) {
         return sendKeys(CommonLocators.searchBar, productName, true);
+    }
+
+    public boolean tryOpenCompareWithSingleProductAndStayOnSearch() {
+        boolean clicked = compareProducts();
+
+        // Buton pasif/yoksa zaten beklenen davranış
+        if (!clicked) {
+            return true;
+        }
+
+        // Tıklanabildiyse de compare sayfasına geçmemeli
+        return !waitUntilUrlContains("karsilastir", 3);
     }
 
 }

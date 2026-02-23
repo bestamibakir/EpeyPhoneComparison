@@ -1,7 +1,7 @@
 package org.example.base;
 
+import org.example.utility.ConfigReader;
 import org.openqa.selenium.*;
-import org.openqa.selenium.chrome.ChromeDriver;
 
 import java.time.Duration;
 
@@ -12,7 +12,7 @@ public class AbstractPage {
 
     public AbstractPage(WebDriver driver){
         this.driver = driver;
-        this.helper = new WaitHelper(driver, Duration.ofSeconds(10));
+        this.helper = new WaitHelper(driver, Duration.ofSeconds(Integer.parseInt(ConfigReader.get("timeout.default"))));
     }
 
     public void navigateTo(String url){
@@ -26,7 +26,7 @@ public class AbstractPage {
     }
 
     public boolean isElementExist(By by){
-        return isElementExist(by, 10);
+        return isElementExist(by, Integer.parseInt(ConfigReader.get("timeout.default")));
     }
 
     public boolean isElementExist(By by, int timeInSec){

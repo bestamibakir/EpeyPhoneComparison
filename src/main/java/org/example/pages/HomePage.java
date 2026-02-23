@@ -11,7 +11,7 @@ public class HomePage extends AbstractPage {
     }
 
     public boolean waitUntilReady() {
-        return isElementExist(CommonLocators.searchBar, 10);
+        return isElementExist(CommonLocators.searchBar);
     }
 
     public boolean searchFor(String productName) {
